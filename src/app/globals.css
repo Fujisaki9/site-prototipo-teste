@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Consolas"), local("Courier New");
+  size-adjust: 104%;
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Identidade visual Quadrat — derivada diretamente do logo (azul cobalto + preto + mineral) */
+  --fundoPagina: #FFFFFF;
+
+  --textoForte: #0B0D14;
+  --textoCorpo: #252833;
+
+  --marcaCobalto: #1D277A;
+
+  /* Escala tipográfica */
+  --tipo12: 0.75rem;
+  --tipo14: 0.875rem;
+  --tipo16: 1rem;
+  --tipo18: 1.125rem;
+  --tipo20: 1.25rem;
+  --tipo32: clamp(1.625rem, 2.3vw, 2rem);
+  --tipo44: clamp(1.9rem, 3.3vw, 2.625rem);
+  --tipo56: clamp(2.25rem, 4.4vw, 3.5rem);
+}
+
+@theme inline {
+  --font-display: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
+}
+
+@theme {
+  /* Paleta Quadrat — identidade visual exposta como utilitários do Tailwind */
+  --color-tinta: #0B0D14;
+  --color-grafite: #151B2B;
+  --color-corpo: #252833;
+  --color-ardosia: #2C3344;
+  --color-ardosiaMedia: #475066;
+  --color-ardosiaClara: #4D5263;
+  --color-papel: #F4F4F1;
+  --color-papelEscuro: #EAEAE5;
+  --color-papelAzul: #EDF1F8;
+
+  --color-cobalto: #1D277A;
+  --color-azulGelo: #C9D2F5;
+  --color-azulNeblina: #9EADF5;
+  --color-azulDestaque: #8B9CF0;
+  --color-azulHover: #7D8EE8;
+  --color-azulTexto: #DCE2F2;
+  --color-azulTextoClaro: #DCE3FA;
+  --color-azulGeloClaro: #E8ECFA;
+  --color-azulPalido: #E9ECFA;
+
+  /* Status */
+  --color-sucesso: #1F6B43;
+  --color-sucessoFundo: #E6F4EC;
+  --color-sucessoBorda: #BBDCC9;
+  --color-sucessoBotao: #15803D;
+  --color-sucessoBotaoBorda: #14532D;
+  --color-sucessoBotaoHover: #166534;
+  --color-erro: #9B1C1C;
+}
+
+@layer base {
+  html {
+    background-color: var(--fundoPagina);
+    color: var(--textoForte);
+    font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--fundoPagina);
+    color: var(--textoCorpo);
+    overflow-x: clip;
+    font-style: normal;
+  }
+
+  em,
+  i,
+  cite,
+  address {
+    font-style: normal;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--marcaCobalto);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Assinatura Geométrica Quadrat — cortes inspirados no prisma do símbolo
+   ========================================================================== */
+
+.chanfro-quadrat {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+
+.chanfro-quadrat-sm {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+/* ==========================================================================
+   Hierarquia Tipográfica — Public Sans + IBM Plex Mono
+   ========================================================================== */
+
+.titulo1 {
+  font-size: var(--tipo56);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.titulo2 {
+  font-size: var(--tipo44);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.titulo3 {
+  font-size: var(--tipo32);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.titulo4 {
+  font-size: var(--tipo20);
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.titulo5 {
+  font-size: var(--tipo18);
+  line-height: 1.35;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.subtitulo2 {
+  font-size: var(--tipo18);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.subtitulo3 {
+  font-size: var(--tipo16);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.subtitulo4 {
+  font-size: var(--tipo14);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.corpoDestaque {
+  font-size: var(--tipo18);
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.corpo3 {
+  font-size: var(--tipo16);
+  line-height: 1.62;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.corpo6 {
+  font-size: var(--tipo14);
+  line-height: 1.55;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.botaoMedio {
+  font-size: var(--tipo16);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.botaoPequeno {
+  font-size: var(--tipo14);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.legendaMono {
+  font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  font-size: var(--tipo12);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.legendaMonoMedia {
+  font-family: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
+  font-size: var(--tipo12);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.numeroIndicadorDestaque {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.numeroIndicador {
+  font-family: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.pularParaConteudo {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  background-color: var(--marcaCobalto);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  font-size: var(--tipo14);
+  font-weight: 600;
+}
+
+.pularParaConteudo:focus {
+  top: 16px;
+}
+
+@keyframes acordeao-abrir {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes acordeao-fechar {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.acordeao-conteudo[data-state="open"] {
+  animation: acordeao-abrir 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acordeao-conteudo[data-state="closed"] {
+  animation: acordeao-fechar 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acordeao-conteudo[data-state="open"],
+  .acordeao-conteudo[data-state="closed"] {
+    animation: none;
+  }
+}
